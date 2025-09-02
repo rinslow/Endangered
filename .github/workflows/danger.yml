@@ -1,0 +1,25 @@
+name: Danger
+
+on:
+  pull_request:
+jobs:
+  run-danger-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+      - name: Run danger checks
+        uses: danger/danger-js@13.0.4
+        with:
+          args: --dangerfile ./.danger/dangerfile.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+      statuses: write
+      issues: write
+      discussions: write
